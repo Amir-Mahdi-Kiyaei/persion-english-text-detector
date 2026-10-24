@@ -1,0 +1,1 @@
+# persion-english-text-detector
