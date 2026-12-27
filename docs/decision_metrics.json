@@ -1,0 +1,30 @@
+{
+  "fa": {
+    "35-89": {
+      "ai_as_human": 13,
+      "ai_as_ai": 427,
+      "human_as_human": 129,
+      "human_as_unscored": 3,
+      "human_as_ai": 8
+    },
+    "90+": {
+      "ai_as_ai": 127,
+      "human_as_human": 57,
+      "human_as_ai": 3,
+      "ai_as_human": 4
+    }
+  },
+  "en": {
+    "35-89": {
+      "human_as_human": 68,
+      "ai_as_ai": 175,
+      "ai_as_human": 7,
+      "human_as_ai": 3
+    },
+    "90+": {
+      "human_as_human": 3,
+      "ai_as_ai": 486,
+      "human_as_ai": 2
+    }
+  }
+}

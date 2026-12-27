@@ -1,0 +1,29 @@
+{
+  "fa": {
+    "baseline": {
+      "ai_as_ai": 120,
+      "human_as_human": 17,
+      "human_as_unsure": 36,
+      "human_as_ai": 7,
+      "ai_as_unsure": 11
+    },
+    "ensemble": {
+      "ai_as_ai": 100,
+      "human_as_human": 50,
+      "ai_as_unsure": 31,
+      "human_as_unsure": 10
+    }
+  },
+  "en": {
+    "baseline": {
+      "human_as_unsure": 5,
+      "ai_as_unsure": 46,
+      "ai_as_ai": 440
+    },
+    "ensemble": {
+      "human_as_unsure": 5,
+      "ai_as_ai": 468,
+      "ai_as_unsure": 18
+    }
+  }
+}

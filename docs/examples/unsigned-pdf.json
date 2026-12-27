@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0",
+  "pipeline_version": "2.0.0",
+  "analysis_id": "b869a7e7-0947-43dd-95b8-977178a7352c",
+  "document_id": "59be5d5fcfff9756bb58c04ef3a981e106565d58b6c2acb2ff1aabbe37112724",
+  "file_hash": "59be5d5fcfff9756bb58c04ef3a981e106565d58b6c2acb2ff1aabbe37112724",
+  "input_format": "pdf",
+  "source_name": null,
+  "extraction_quality": "no_text",
+  "language_by_section": [],
+  "provenance_evidence": {
+    "status": "inconclusive",
+    "evidence": [
+      {
+        "type": "document_metadata",
+        "tool": "pypdf",
+        "tool_version": "6.21.2",
+        "source_location": "PDF Info",
+        "observed_value": {},
+        "verification_state": "observed_unverified",
+        "interpretation": "متادیتای نرم‌افزار یا زمان سند قابل ویرایش است و منشأ نگارش را مشخص نمی‌کند.",
+        "confidence_scope": "document_container",
+        "raw_artifact_hash": "59be5d5fcfff9756bb58c04ef3a981e106565d58b6c2acb2ff1aabbe37112724",
+        "page": null,
+        "timestamp": "2026-11-24T13:27:23.831136+00:00"
+      }
+    ],
+    "capabilities": {
+      "metadata": "detected",
+      "c2pa": "not_detected",
+      "exiftool": "not_checked",
+      "text_watermark": "not_supported"
+    },
+    "limitations": [
+      "نبود شواهد قابل بررسی، انسانی بودن متن را تأیید نمی‌کند.",
+      "متادیتای نرم‌افزار یا زمان سند قابل ویرایش است و منشأ نگارش را مشخص نمی‌کند.",
+      "اعتبارسنج محلی در این فایل مانیفست قابل بررسی پیدا نکرد."
+    ]
+  },
+  "detection_result": {
+    "input_type": "pdf",
+    "language": "unknown",
+    "character_count": 0,
+    "word_count": 0,
+    "status": "insufficient",
+    "classification": "inconclusive",
+    "estimated_ai_probability": null,
+    "score_kind": "none",
+    "model_name": null,
+    "model_version": null,
+    "model_evaluation_summary": null,
+    "linguistic_observations": [],
+    "limitations": [
+      "متن اصلی قابل تحلیل استخراج نشد. متن OCR وارد طبقه‌بند نمی‌شود."
+    ],
+    "raw_score": null,
+    "timestamp": "2026-11-24T13:27:24.204968+00:00",
+    "segments": []
+  },
+  "academic_quality_result": {
+    "status": "unavailable",
+    "rubric_version": "1.0",
+    "axes": [],
+    "limitations": [
+      "این بررسی قاعده‌محور و مقدماتی است. اعتبار علمی و صحت منابع به داوری نیاز دارد.",
+      "ارزیاب معنایی محلی پیکربندی نشده است.",
+      "متن استخراج‌شده برای بررسی کیفیت در دسترس نیست."
+    ]
+  },
+  "limitations": [
+    "نبود شواهد قابل بررسی، انسانی بودن متن را تأیید نمی‌کند.",
+    "متادیتای نرم‌افزار یا زمان سند قابل ویرایش است و منشأ نگارش را مشخص نمی‌کند.",
+    "اعتبارسنج محلی در این فایل مانیفست قابل بررسی پیدا نکرد.",
+    "متن اصلی قابل تحلیل استخراج نشد. متن OCR وارد طبقه‌بند نمی‌شود.",
+    "این بررسی قاعده‌محور و مقدماتی است. اعتبار علمی و صحت منابع به داوری نیاز دارد.",
+    "ارزیاب معنایی محلی پیکربندی نشده است.",
+    "متن استخراج‌شده برای بررسی کیفیت در دسترس نیست.",
+    "برای تصمیم دانشگاهی، گزارش و سند اصلی باید به‌صورت انسانی بازبینی شوند."
+  ],
+  "review_required": true,
+  "model_versions": {},
+  "timestamps": {
+    "started_at": "2026-11-24T13:27:23.829367+00:00",
+    "completed_at": "2026-11-24T13:27:24.205646+00:00"
+  },
+  "human_review_status": "pending",
+  "review_notes": "",
+  "duration_seconds": 0.375,
+  "ledger_receipt": {
+    "sequence": 2,
+    "file_hash": "59be5d5fcfff9756bb58c04ef3a981e106565d58b6c2acb2ff1aabbe37112724",
+    "previous_hash": "c61cdd7ef2247126c171bfaed9020e451e20adf8208558bc42fc96fd881a2deb",
+    "entry_hash": "8d4db574bcf0f8086c0a2912e022a135d5725d467e190c8fefe8fe6af0a42277",
+    "timestamp": "2026-11-24T13:27:24.205646+00:00",
+    "analysis_id": "b869a7e7-0947-43dd-95b8-977178a7352c",
+    "status": "inconclusive"
+  }
+}

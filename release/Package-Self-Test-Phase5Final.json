@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "release_version": "0.1.0",
+  "release_channel": "professor-demo",
+  "build_date": "2026-11-24",
+  "status": "passed",
+  "checks": {
+    "bundled_models_and_hashes": {
+      "status": "passed"
+    },
+    "persian_model_load": {
+      "status": "passed"
+    },
+    "english_model_load": {
+      "status": "passed"
+    },
+    "sample_input_1": {
+      "status": "passed"
+    },
+    "sample_analysis_1": {
+      "status": "passed"
+    },
+    "sample_input_2": {
+      "status": "passed"
+    },
+    "sample_analysis_2": {
+      "status": "passed"
+    },
+    "sample_input_3": {
+      "status": "passed"
+    },
+    "sample_analysis_3": {
+      "status": "passed"
+    },
+    "pyqt5_workspace_startup": {
+      "status": "passed"
+    },
+    "sqlite_history_roundtrip": {
+      "status": "passed"
+    },
+    "json_report_export": {
+      "status": "passed"
+    },
+    "txt_report_export": {
+      "status": "passed"
+    },
+    "csv_report_export": {
+      "status": "passed"
+    },
+    "html_report_export": {
+      "status": "passed"
+    },
+    "pdf_report_export": {
+      "status": "passed"
+    },
+    "report_export_files": {
+      "status": "passed",
+      "count": 5
+    },
+    "report_export_files_count": 5
+  }
+}

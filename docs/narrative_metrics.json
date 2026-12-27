@@ -1,0 +1,37 @@
+{
+  "sha256": "16e69bc2da3918efe864a83ba713c6e1a542986b13d255c7b5ac7eff7b487ea4",
+  "cutoff": 0.99,
+  "sources": [
+    {
+      "literature": 1628,
+      "blog": 986,
+      "dpo-output": 524,
+      "dpo-good": 174,
+      "tiny": 1334
+    },
+    {
+      "literature": 291,
+      "blog": 165,
+      "dpo-output": 77,
+      "dpo-good": 32,
+      "tiny": 201
+    },
+    {
+      "literature": 500,
+      "blog": 264,
+      "dpo-output": 142,
+      "dpo-good": 50,
+      "tiny": 384
+    }
+  ],
+  "validation": {
+    "dpo-output": 18,
+    "dpo-good": 12,
+    "tiny": 118
+  },
+  "test": {
+    "dpo-output": 45,
+    "dpo-good": 19,
+    "tiny": 243
+  }
+}

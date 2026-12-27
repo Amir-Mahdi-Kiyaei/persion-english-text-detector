@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/schemas/authorized_pilot_manifest.schema.json",
+  "title": "Local authorized academic pilot manifest",
+  "description": "A local-only governance record. It is not institutional approval, a dataset license, or proof that documents may be processed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "pilot_id", "status", "purpose", "scope", "investigator",
+    "authorizing_authority", "review_contact", "data_governance", "label_provenance",
+    "review_process", "dataset_separation", "approval_checklist"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "pilot_id": {"type": "string", "minLength": 1, "maxLength": 100},
+    "status": {"enum": ["draft", "pending", "approved", "rejected"]},
+    "purpose": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["institution", "units", "disciplines", "languages", "formats"],
+      "properties": {
+        "institution": {"type": ["string", "null"], "maxLength": 300},
+        "units": {"type": "array", "items": {"type": "string", "maxLength": 200}},
+        "disciplines": {"type": "array", "items": {"type": "string", "maxLength": 200}},
+        "languages": {"type": "array", "uniqueItems": true, "items": {"enum": ["fa", "en", "mixed"]}},
+        "formats": {"type": "array", "uniqueItems": true, "items": {"enum": ["pdf", "docx", "txt"]}}
+      }
+    },
+    "investigator": {"$ref": "#/$defs/contact"},
+    "authorizing_authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "name", "approval_reference"],
+      "properties": {
+        "status": {"enum": ["not_provided", "pending", "approved", "rejected", "not_applicable"]},
+        "name": {"type": ["string", "null"], "maxLength": 300},
+        "approval_reference": {"type": ["string", "null"], "maxLength": 300}
+      }
+    },
+    "review_contact": {"$ref": "#/$defs/contact"},
+    "data_governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_rights_status", "source_license_or_authorization", "processing_basis_status",
+        "consent_status", "data_handling_agreement_status", "retention_days",
+        "permitted_uses", "deletion_policy", "reviewer_access", "deidentification_required",
+        "manual_privacy_review_before_import", "data_location_description"
+      ],
+      "properties": {
+        "source_rights_status": {"enum": ["unknown", "pending", "approved", "rejected", "not_applicable"]},
+        "source_license_or_authorization": {"type": ["string", "null"], "maxLength": 2000},
+        "processing_basis_status": {"enum": ["unknown", "pending", "approved", "rejected", "not_applicable"]},
+        "consent_status": {"enum": ["unknown", "pending", "approved", "rejected", "not_applicable"]},
+        "data_handling_agreement_status": {"enum": ["unknown", "pending", "approved", "rejected", "not_applicable"]},
+        "retention_days": {"type": ["integer", "null"], "minimum": 1, "maximum": 36500},
+        "permitted_uses": {"type": "array", "items": {"type": "string", "maxLength": 500}},
+        "deletion_policy": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "reviewer_access": {"type": "array", "items": {"type": "string", "maxLength": 300}},
+        "deidentification_required": {"type": "boolean", "const": true},
+        "manual_privacy_review_before_import": {"type": "boolean", "const": true},
+        "data_location_description": {"type": "string", "minLength": 1, "maxLength": 1000}
+      }
+    },
+    "label_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed_labels", "human_evidence", "ai_evidence", "mixed_policy", "unknown_policy", "verified_spans_only"],
+      "properties": {
+        "allowed_labels": {
+          "type": "array", "uniqueItems": true,
+          "items": {"enum": ["human", "ai", "mixed", "unknown"]}
+        },
+        "human_evidence": {"type": ["string", "null"], "maxLength": 2000},
+        "ai_evidence": {"type": ["string", "null"], "maxLength": 2000},
+        "mixed_policy": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "unknown_policy": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "verified_spans_only": {"type": "boolean", "const": true}
+      }
+    },
+    "review_process": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rubric_version", "review_extraction_and_ocr", "review_provenance_separately",
+        "record_disagreement", "blind_review_when_feasible", "escalation_path",
+        "second_review_or_appeal_path", "no_automatic_punishment_or_grading"
+      ],
+      "properties": {
+        "rubric_version": {"type": "string", "minLength": 1, "maxLength": 100},
+        "review_extraction_and_ocr": {"type": "boolean", "const": true},
+        "review_provenance_separately": {"type": "boolean", "const": true},
+        "record_disagreement": {"type": "boolean", "const": true},
+        "blind_review_when_feasible": {"type": "boolean"},
+        "escalation_path": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "second_review_or_appeal_path": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "no_automatic_punishment_or_grading": {"type": "boolean", "const": true}
+      }
+    },
+    "dataset_separation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engineering_fixtures_separate", "authorized_pilot_corpus_separate",
+        "sealed_scientific_holdout_separate", "holdout_untouched_until_final_evaluation"
+      ],
+      "properties": {
+        "engineering_fixtures_separate": {"type": "boolean", "const": true},
+        "authorized_pilot_corpus_separate": {"type": "boolean", "const": true},
+        "sealed_scientific_holdout_separate": {"type": "boolean", "const": true},
+        "holdout_untouched_until_final_evaluation": {"type": "boolean", "const": true}
+      }
+    },
+    "approval_checklist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority_identity_confirmed", "rights_confirmed", "processing_basis_confirmed",
+        "retention_and_deletion_confirmed", "review_access_confirmed", "limitations_disclosed",
+        "reviewer_training_completed", "deletion_contact_confirmed"
+      ],
+      "properties": {
+        "authority_identity_confirmed": {"type": "boolean"},
+        "rights_confirmed": {"type": "boolean"},
+        "processing_basis_confirmed": {"type": "boolean"},
+        "retention_and_deletion_confirmed": {"type": "boolean"},
+        "review_access_confirmed": {"type": "boolean"},
+        "limitations_disclosed": {"type": "boolean"},
+        "reviewer_training_completed": {"type": "boolean"},
+        "deletion_contact_confirmed": {"type": "boolean"}
+      }
+    }
+  },
+  "$defs": {
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "contact"],
+      "properties": {
+        "name": {"type": ["string", "null"], "maxLength": 300},
+        "contact": {"type": ["string", "null"], "maxLength": 500}
+      }
+    }
+  }
+}

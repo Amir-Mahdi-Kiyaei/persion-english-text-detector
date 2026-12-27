@@ -1,0 +1,170 @@
+{
+  "fa": {
+    "train": 2797,
+    "validation": 399,
+    "weights": [
+      0.1,
+      0.7,
+      0.2
+    ],
+    "low": 0.3010926470824421,
+    "high": 0.8104648948106551,
+    "midpoint": 0.5522447085430661,
+    "0": {
+      "baseline": {
+        "n": 800,
+        "human": 200,
+        "auc": 0.9661166666666666,
+        "binary_accuracy": 0.91875,
+        "binary_balanced_accuracy": 0.8558333333333333,
+        "decisions": 630,
+        "correct": 612,
+        "human_as_ai": 18,
+        "ai_as_human": 0
+      },
+      "ensemble": {
+        "n": 800,
+        "human": 200,
+        "auc": 0.9922500000000001,
+        "binary_accuracy": 0.96125,
+        "binary_balanced_accuracy": 0.9558333333333333,
+        "decisions": 632,
+        "correct": 632,
+        "human_as_ai": 0,
+        "ai_as_human": 0
+      }
+    },
+    "35": {
+      "baseline": {
+        "n": 771,
+        "human": 200,
+        "auc": 0.9692556917688266,
+        "binary_accuracy": 0.920881971465629,
+        "binary_balanced_accuracy": 0.8588704028021016,
+        "decisions": 609,
+        "correct": 591,
+        "human_as_ai": 18,
+        "ai_as_human": 0
+      },
+      "ensemble": {
+        "n": 771,
+        "human": 200,
+        "auc": 0.9929246935201401,
+        "binary_accuracy": 0.9636835278858625,
+        "binary_balanced_accuracy": 0.9576138353765324,
+        "decisions": 616,
+        "correct": 616,
+        "human_as_ai": 0,
+        "ai_as_human": 0
+      }
+    },
+    "90": {
+      "baseline": {
+        "n": 191,
+        "human": 60,
+        "auc": 0.9637404580152672,
+        "binary_accuracy": 0.8848167539267016,
+        "binary_balanced_accuracy": 0.8211832061068702,
+        "decisions": 145,
+        "correct": 138,
+        "human_as_ai": 7,
+        "ai_as_human": 0
+      },
+      "ensemble": {
+        "n": 191,
+        "human": 60,
+        "auc": 0.9913486005089058,
+        "binary_accuracy": 0.9633507853403142,
+        "binary_balanced_accuracy": 0.9597328244274809,
+        "decisions": 153,
+        "correct": 153,
+        "human_as_ai": 0,
+        "ai_as_human": 0
+      }
+    }
+  },
+  "en": {
+    "train": 2826,
+    "validation": 929,
+    "weights": [
+      0.1,
+      0.9,
+      0.0
+    ],
+    "low": 0.19561398883715642,
+    "high": 0.9043595475393682,
+    "midpoint": 0.5499867681882623,
+    "0": {
+      "baseline": {
+        "n": 932,
+        "human": 232,
+        "auc": 0.9916317733990148,
+        "binary_accuracy": 0.9635193133047211,
+        "binary_balanced_accuracy": 0.9627463054187192,
+        "decisions": 737,
+        "correct": 724,
+        "human_as_ai": 0,
+        "ai_as_human": 13
+      },
+      "ensemble": {
+        "n": 932,
+        "human": 232,
+        "auc": 0.995301724137931,
+        "binary_accuracy": 0.9774678111587983,
+        "binary_balanced_accuracy": 0.9720320197044334,
+        "decisions": 786,
+        "correct": 782,
+        "human_as_ai": 0,
+        "ai_as_human": 4
+      }
+    },
+    "35": {
+      "baseline": {
+        "n": 744,
+        "human": 76,
+        "auc": 0.9900921840529469,
+        "binary_accuracy": 0.9704301075268817,
+        "binary_balanced_accuracy": 0.9368893791364639,
+        "decisions": 571,
+        "correct": 567,
+        "human_as_ai": 0,
+        "ai_as_human": 4
+      },
+      "ensemble": {
+        "n": 744,
+        "human": 76,
+        "auc": 0.9955877718247715,
+        "binary_accuracy": 0.9838709677419355,
+        "binary_balanced_accuracy": 0.9618657421998109,
+        "decisions": 631,
+        "correct": 630,
+        "human_as_ai": 0,
+        "ai_as_human": 1
+      }
+    },
+    "90": {
+      "baseline": {
+        "n": 491,
+        "human": 5,
+        "auc": 0.9917695473251029,
+        "binary_accuracy": 0.9938900203665988,
+        "binary_balanced_accuracy": 0.7,
+        "decisions": 441,
+        "correct": 441,
+        "human_as_ai": 0,
+        "ai_as_human": 0
+      },
+      "ensemble": {
+        "n": 491,
+        "human": 5,
+        "auc": 0.9921810699588477,
+        "binary_accuracy": 0.9959266802443992,
+        "binary_balanced_accuracy": 0.8,
+        "decisions": 468,
+        "correct": 468,
+        "human_as_ai": 0,
+        "ai_as_human": 0
+      }
+    }
+  }
+}

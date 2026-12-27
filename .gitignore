@@ -1,0 +1,47 @@
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local generated reports (the user can still save them elsewhere)
+course_report*.txt
+course_report*.csv
+
+# Persian AI Writing Inspector local artifacts
+models/*_pipeline.joblib
+models/*_metadata.json
+models/persian_detector.joblib
+models/english_detector.joblib
+models/style_fa.joblib
+models/style_en.joblib
+models/narrative_fa.joblib
+models/model_metadata.json
+models/.training.lock
+models/.training-*/
+models/candidates/
+data/processed/
+data/private/
+analysis_report*.json
+analysis_report*.txt
+analysis_report*.html
+analysis_report*.pdf
+analysis_segments*.csv
+
+# Generated Windows delivery archives
+/release/ArticleDetector_Phase5_Final.zip
+/release/Phase5_Final_Delivery/ArticleDetector_Phase5_Professor_Demo_Windows_x64.zip
+
