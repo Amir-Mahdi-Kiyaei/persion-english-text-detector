@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "languages": {
+    "fa": {
+      "language": "fa",
+      "model_name": "tfidf-char-logistic-regression",
+      "model_version": "0.1.0",
+      "trained_at": "2026-10-24T21:20:17.534725+00:00",
+      "library_versions": {
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.4",
+        "pandas": "2.3.3",
+        "joblib": "1.6.0",
+        "hazm": "0.12.1"
+      },
+      "classes": [
+        "ai",
+        "human"
+      ],
+      "calibration": {
+        "valid": true,
+        "method": "sigmoid_cv3",
+        "note": "کالیبراسیون فقط در صورت درخواست و وجود داده کافی فعال می‌شود."
+      },
+      "score_kind": "calibrated_probability",
+      "thresholds": {
+        "ai_threshold": 0.4187454113544166,
+        "human_threshold": 0.4187454113544166,
+        "uncertainty_margin": 0.338659604133871,
+        "selection_method": "validation_f1_with_validation_distance_margin"
+      },
+      "evaluation_summary": {
+        "test": {
+          "accuracy": 0.9071428571428571,
+          "precision": {
+            "human": 0.860655737704918,
+            "ai": 0.9200913242009132
+          },
+          "recall": {
+            "human": 0.75,
+            "ai": 0.9595238095238096
+          },
+          "f1": {
+            "human": 0.8015267175572519,
+            "ai": 0.9393939393939394
+          },
+          "confusion_matrix_labels": [
+            "human",
+            "ai"
+          ],
+          "confusion_matrix": [
+            [
+              105,
+              35
+            ],
+            [
+              17,
+              403
+            ]
+          ],
+          "false_positive_rate_on_human": 0.25,
+          "roc_auc": 0.9477380952380953,
+          "brier_score": 0.07188049002119638
+        },
+        "counts": {
+          "train": 1680,
+          "validation": 560,
+          "test": 560
+        }
+      },
+      "dataset_path": null,
+      "split_method": "grouped_by_topic_id_and_document_id"
+    },
+    "en": {
+      "language": "en",
+      "model_name": "tfidf-char-logistic-regression",
+      "model_version": "0.1.0",
+      "trained_at": "2026-10-24T21:20:34.734581+00:00",
+      "library_versions": {
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.4",
+        "pandas": "2.3.3",
+        "joblib": "1.6.0",
+        "hazm": "0.12.1"
+      },
+      "classes": [
+        "ai",
+        "human"
+      ],
+      "calibration": {
+        "valid": true,
+        "method": "sigmoid_cv3",
+        "note": "کالیبراسیون فقط در صورت درخواست و وجود داده کافی فعال می‌شود."
+      },
+      "score_kind": "calibrated_probability",
+      "thresholds": {
+        "ai_threshold": 0.7455718661540756,
+        "human_threshold": 0.7455718661540756,
+        "uncertainty_margin": 0.24025786416968764,
+        "selection_method": "validation_f1_with_validation_distance_margin"
+      },
+      "evaluation_summary": {
+        "test": {
+          "accuracy": 0.95864262990456,
+          "precision": {
+            "human": 0.8837209302325582,
+            "ai": 0.9868613138686131
+          },
+          "recall": {
+            "human": 0.9620253164556962,
+            "ai": 0.9575070821529745
+          },
+          "f1": {
+            "human": 0.9212121212121213,
+            "ai": 0.9719626168224299
+          },
+          "confusion_matrix_labels": [
+            "human",
+            "ai"
+          ],
+          "confusion_matrix": [
+            [
+              228,
+              9
+            ],
+            [
+              30,
+              676
+            ]
+          ],
+          "false_positive_rate_on_human": 0.0379746835443038,
+          "roc_auc": 0.9886864847419944,
+          "brier_score": 0.03649254124917386
+        },
+        "counts": {
+          "train": 2844,
+          "validation": 946,
+          "test": 943
+        }
+      },
+      "dataset_path": null,
+      "split_method": "grouped_by_topic_id_and_document_id"
+    }
+  }
+}

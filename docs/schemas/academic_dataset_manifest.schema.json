@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "academic_dataset_manifest.schema.json",
+  "title": "Offline dataset authorization and provenance manifest",
+  "type": "object",
+  "required": [
+    "schema_version", "dataset_id", "dataset_version", "language", "format", "dataset_sha256", "record_count",
+    "owner_group", "license_or_authorization", "consent_scope", "retention_policy", "authorization_attested",
+    "created_at", "source_provenance"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "dataset_id": {"type": "string", "minLength": 1},
+    "dataset_version": {"type": "string", "minLength": 1},
+    "language": {"enum": ["fa", "en"]},
+    "format": {"enum": ["csv", "jsonl"]},
+    "dataset_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "record_count": {"type": "integer", "minimum": 1},
+    "owner_group": {"type": "string", "minLength": 1},
+    "license_or_authorization": {"type": "string", "minLength": 1},
+    "consent_scope": {"type": "string", "minLength": 1},
+    "retention_policy": {"type": "string", "minLength": 1},
+    "authorization_attested": {"const": true},
+    "created_at": {"type": "string", "format": "date"},
+    "source_provenance": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_type", "provenance", "license_or_authorization", "consent_scope"],
+        "properties": {
+          "source_type": {"type": "string", "minLength": 1},
+          "provenance": {"type": "string", "minLength": 1},
+          "license_or_authorization": {"type": "string", "minLength": 1},
+          "consent_scope": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$comment": "The standard-library validator additionally hashes the exact local dataset bytes. Operator attestation is not independent legal verification."
+}

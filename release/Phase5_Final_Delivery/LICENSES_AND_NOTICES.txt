@@ -1,0 +1,20 @@
+مجوزها و اعلامیه‌های نسخهٔ نمایشی استاد
+
+وضعیت: مجوز عمومی بازتوزیع این برنامه و artifactهای مدل در این نسخه تأیید نشده است. این فایل اعلامیه است، نه مجوز حقوقی یا اجازهٔ انتشار عمومی. پیش از تحویل بیرون از محیط کنترل‌شده، صاحب کد، صاحب مدل و مسئول مجوز دانشگاه باید وضعیت را تأیید کنند.
+
+کد این پروژه در checkout فایل LICENSE و شناسهٔ مجوز نهایی ندارد. مالک/نهاد باید پیش از انتشار مجوز پروژه و حق انتقال فایل منبع را تعیین کند.
+
+وابستگی‌های برجستهٔ نسخهٔ Windows x64:
+
+- PyQt5 5.15.11: نسخهٔ آزاد PyQt تحت GNU GPL v3 است؛ نسخهٔ تجاری Riverbank نیز وجود دارد. این binding تحت LGPL ارائه نمی‌شود. انتقال binary باید با GPL سازگار باشد یا مجوز تجاری مناسب PyQt در اختیار باشد. منبع رسمی: https://www.riverbankcomputing.com/software/pyqt/intro/ و https://riverbankcomputing.com/commercial/pyqt
+- PyQt5-Qt5 5.15.2: wheel همراه PyQt5 شامل Qt متناظر است؛ license metadata آن LGPL v3 است. رعایت الزامات همان build و اجزای ثالث Qt باید بررسی شود. مرجع Qt: https://doc.qt.io/qt-6/licensing.html و https://doc.qt.io/qt-6/lgpl.html
+- PyInstaller 6.22.3: ابزار ساخت تحت GPL با استثنای صریح برای ساخت و توزیع executableهای کاربر است؛ این نسخه فقط build-time است. مرجع: https://pyinstaller.org/en/stable/license.html
+- NumPy، SciPy، scikit-learn، pandas و joblib: مجوزهای متن‌باز permissive و notices وابسته در فایل‌های `Documentation/Third-Party-Licenses` و inventory همراه‌اند. به‌خصوص wheelهای SciPy و NumPy ممکن است کد/native dependencyهای جداگانه با notice مستقل داشته باشند.
+- pypdf، python-docx، hazm، NLTK و سایر وابستگی‌های runtime: نسخه و license metadata و هر فایل مجوز موجود در wheel در inventory و پوشهٔ مجوزهای ثالث درج شده‌اند.
+- مدل‌های فارسی و انگلیسی: registry محلی صراحت دارد که حق انتشار/بازتوزیع مجموعهٔ آموزش و artifactها باید توسط مالک بررسی شود. هم‌خوانی hash مالکیت فکری یا اجازهٔ توزیع را ثابت نمی‌کند.
+
+متن استاندارد GNU GPL v3 و LGPL v3 در `Documentation/Third-Party-Licenses/GPL-3.0.txt` و `LGPL-3.0.txt` همراه بسته قرار می‌گیرد. فایل‌های license ارائه‌شده در wheelهای وابستگی نیز در همان پوشه نگه‌داری می‌شوند. این notice کامل‌ترین ممیزی اجزای binary/native و منشأ داده‌ها را جایگزین نمی‌کند.
+
+نسخه‌های دقیق وابستگی‌ها در `requirements-win-py312.lock` و build toolها در `requirements-build-win-py312.lock` ثبت شده‌اند. `THIRD_PARTY_INVENTORY.txt` فهرست متادیتای بسته‌های lock را می‌دهد و به‌صورت محافظه‌کارانه کل محیط قفل‌شده را شامل می‌شود؛ لزوماً همهٔ بسته‌ها در باینری نهایی وارد نشده‌اند. گزارش فهرست فایل‌ها جای ممیزی SBOM مبتنی بر باینری و بررسی متن هر مجوز را نمی‌گیرد.
+
+مجوز بازتوزیع PyQt/Qt، تعیین مجوز خود برنامه، حقوق dataset/model، و تکمیل notice متن کامل برخی کتابخانه‌های بومی هنوز **BLOCKED** هستند. نسخه برای ارائهٔ کنترل‌شده به استاد و بررسی فنی ساخته شده است؛ انتشار عمومی یا استقرار سازمانی تا رفع این موارد تأیید نشده است.

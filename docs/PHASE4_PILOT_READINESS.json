@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "assessment_date": "2026-11-24",
+  "overall": {
+    "engineering_demo_ready": "PASS",
+    "authorized_limited_pilot_ready": "BLOCKED",
+    "validated_detection_scope": "BLOCKED",
+    "institution_wide_deployment_ready": "BLOCKED",
+    "institution_wide_deployment_scope": "outside_phase_4"
+  },
+  "gates": [
+    {"name": "regression", "status": "PASS", "evidence": "python -m pytest -q -rs: 99 passed, 3 skipped, 0 failed; compileall and pip check passed."},
+    {"name": "offline_and_provenance", "status": "BLOCKED", "evidence": "Baseline hashes verified; source review and Python socket-deny workflows passed. OS firewall or packet capture was unavailable."},
+    {"name": "input_security", "status": "PASS", "evidence": "Security and parser tests passed; Windows Job Object memory cap exercised. Symlink test skipped due current account privileges."},
+    {"name": "privacy", "status": "PASS", "evidence": "History/export minimization tests passed and unencrypted SQLite plus lack of automatic retention are disclosed."},
+    {"name": "gui", "status": "BLOCKED", "evidence": "12 PyQt5 screenshots generated at three logical sizes and two themes; three representative screens were manually reviewed. Physical DPI, multi-monitor and screen-reader checks unavailable."},
+    {"name": "reliability", "status": "PASS", "evidence": "Migration rollback/idempotency, 10-item sequential queue isolation and UI failure cases passed."},
+    {"name": "performance", "status": "BLOCKED", "evidence": "Synthetic local benchmark completed; no representative authorized pilot corpus or OCR workload exists."},
+    {"name": "scientific_validity", "status": "BLOCKED", "evidence": "No authorized independent gold-labeled academic corpus was supplied; no scientific validation or promotion occurred."},
+    {"name": "governance", "status": "BLOCKED", "evidence": "No institutional authorization, data agreement, processing basis or approved retention policy was supplied."},
+    {"name": "windows_compatibility", "status": "BLOCKED", "evidence": "Existing Windows checkout ran, but no clean Windows profile/admin-free install was performed; active pypdf version differs from lock."}
+  ],
+  "constraints": {
+    "sqlite_encrypted": false,
+    "automatic_retention": false,
+    "scientific_validation_completed": false,
+    "qwen_or_online_service_added": false,
+    "fixtures_are_synthetic": true
+  }
+}

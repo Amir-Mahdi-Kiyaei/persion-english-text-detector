@@ -1,0 +1,59 @@
+{
+  "file_hash": "a0a61769c28437dfdb9d0675493c5f015f36086f914b3b0412c1a93639fdaeed",
+  "asset_scope": "standalone_synthetic_image",
+  "provenance_evidence": {
+    "status": "evidence_found",
+    "evidence": [
+      {
+        "type": "c2pa_manifest",
+        "tool": "c2pa-python",
+        "tool_version": "0.39.0",
+        "source_location": "C2PA manifest",
+        "observed_value": {
+          "manifest": "embedded",
+          "validation_state": "trusted",
+          "assertions": [
+            {
+              "label": "c2pa.actions.v2",
+              "digital_source_types": [
+                "http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture"
+              ]
+            }
+          ],
+          "validation_codes": {
+            "success": [
+              "signingCredential.trusted",
+              "claimSignature.insideValidity",
+              "claimSignature.validated",
+              "assertion.hashedURI.match",
+              "assertion.hashedURI.match",
+              "assertion.hashedURI.match",
+              "assertion.dataHash.match"
+            ],
+            "informational": [
+              "signingCredential.ocsp.skipped"
+            ],
+            "failure": []
+          },
+          "trust_chain": "trusted",
+          "revocation_lookup": "offline"
+        },
+        "verification_state": "trusted",
+        "interpretation": "مانیفست تعبیه‌شده و زنجیره اعتماد آن از اعتبارسنجی محلی عبور کردند.",
+        "confidence_scope": "signed_asset_and_specific_assertions",
+        "raw_artifact_hash": "a0a61769c28437dfdb9d0675493c5f015f36086f914b3b0412c1a93639fdaeed",
+        "page": null,
+        "timestamp": "2026-11-24T13:27:24.535555+00:00"
+      }
+    ],
+    "capabilities": {
+      "metadata": "not_supported",
+      "c2pa": "detected",
+      "exiftool": "not_supported",
+      "text_watermark": "not_supported"
+    },
+    "limitations": [
+      "نبود شواهد قابل بررسی، انسانی بودن متن را تأیید نمی‌کند."
+    ]
+  }
+}

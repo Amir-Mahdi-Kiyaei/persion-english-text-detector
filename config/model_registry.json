@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "registry_policy": "Only the frozen public baseline artifacts are trusted by default. Research candidates require an explicit local checksum pin and independent approval before any university-facing activation.",
+  "models": {
+    "fa": {
+      "model_version": "0.1.0",
+      "language": "fa",
+      "language_scope": ["fa"],
+      "training_dataset_version": "Persian AI-Text Corpus / local processed snapshot; SHA-256 0f7d0233aad341970289696d706e4df4a4d54ef1418e15f2c5bc2f5039cdf861",
+      "evaluation_run": "historical public grouped split; see docs/PHASE3_BASELINE_AUDIT.md",
+      "license": "dataset and artifact redistribution terms require owner review; not an authorization for university use",
+      "sha256": "fdbe4c2d877b6c760152e2fd536115583c27234c6c54aaa65b7830dd1d7af07f",
+      "activation_status": "frozen_baseline",
+      "limitations": [
+        "Not validated for university academic articles.",
+        "Historical public benchmark FPR on human text was 25% at the stored binary threshold.",
+        "Retain only as an experimental comparator; do not use for disciplinary decisions."
+      ]
+    },
+    "en": {
+      "model_version": "0.1.0",
+      "language": "en",
+      "language_scope": ["en"],
+      "training_dataset_version": "HC3 open_qa / local processed snapshot; SHA-256 43b6afb0da5e210bc670b0ca37f1dbd2a45213b3337af001e189c7aea3899272",
+      "evaluation_run": "historical public grouped split; see docs/PHASE3_BASELINE_AUDIT.md",
+      "license": "dataset and artifact redistribution terms require owner review; not an authorization for university use",
+      "sha256": "efcabe3df50aac483117d5574f8fd7cb3969759a885c21b2660d4a1d9875f4ca",
+      "activation_status": "frozen_baseline",
+      "limitations": [
+        "Not validated for university academic articles.",
+        "Historical public benchmark FPR on human text was 3.80% at the stored binary threshold.",
+        "Retain only as an experimental comparator; do not use for disciplinary decisions."
+      ]
+    }
+  }
+}

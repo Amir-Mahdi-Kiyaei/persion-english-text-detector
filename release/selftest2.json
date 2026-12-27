@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "release_version": "0.1.0",
+  "release_channel": "professor-demo",
+  "build_date": "2026-11-24",
+  "status": "failed",
+  "checks": {
+    "bundled_models_and_hashes": {
+      "status": "passed"
+    }
+  },
+  "failure_type": "FileNotFoundError"
+}

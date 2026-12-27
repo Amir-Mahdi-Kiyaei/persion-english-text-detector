@@ -1,0 +1,5 @@
+text,label,language,source,topic_id,document_id,author_or_generator,domain
+"این یک متن نمایشی فارسی برای آزمون مسیر بارگذاری و اعتبارسنجی است.",human,fa,demo-only,topic-demo-1,doc-human-1,human,educational
+"این نمونه دوم فقط برای بررسی جریان برنامه و نه آموزش علمی مدل نوشته شده است.",ai,fa,demo-only,topic-demo-2,doc-ai-1,unknown,educational
+"A short demo sentence for checking the application flow only.",human,en,demo-only,topic-demo-3,doc-human-2,human,general
+"Another demo sentence that must not be used as a scientific benchmark.",ai,en,demo-only,topic-demo-4,doc-ai-2,unknown,general

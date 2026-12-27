@@ -1,0 +1,261 @@
+{
+  "schema_version": "2.0",
+  "pipeline_version": "2.0.0",
+  "analysis_id": "40f95af8-d07c-451a-b5b7-e6c71ddb63c1",
+  "document_id": "1879a07431ef8eb881b6d39f08f5cc9edc1abc786e2b3fcac3b3dc311994f931",
+  "file_hash": "1879a07431ef8eb881b6d39f08f5cc9edc1abc786e2b3fcac3b3dc311994f931",
+  "input_format": "text",
+  "source_name": null,
+  "extraction_quality": "text_available",
+  "language_by_section": [
+    {
+      "kind": "title",
+      "language": "fa",
+      "location": "text",
+      "page": null,
+      "start": 0,
+      "end": 19,
+      "word_count": 3
+    },
+    {
+      "kind": "abstract",
+      "language": "fa",
+      "location": "text",
+      "page": null,
+      "start": 20,
+      "end": 60,
+      "word_count": 6
+    },
+    {
+      "kind": "introduction",
+      "language": "fa",
+      "location": "text",
+      "page": null,
+      "start": 61,
+      "end": 123,
+      "word_count": 11
+    },
+    {
+      "kind": "method",
+      "language": "fa",
+      "location": "text",
+      "page": null,
+      "start": 124,
+      "end": 167,
+      "word_count": 8
+    },
+    {
+      "kind": "references",
+      "language": "mixed",
+      "location": "text",
+      "page": null,
+      "start": 168,
+      "end": 212,
+      "word_count": 8
+    }
+  ],
+  "provenance_evidence": {
+    "status": "not_checked",
+    "evidence": [],
+    "capabilities": {
+      "metadata": "not_supported",
+      "c2pa": "not_supported",
+      "exiftool": "not_supported",
+      "text_watermark": "not_supported"
+    },
+    "limitations": [
+      "نبود شواهد قابل بررسی، انسانی بودن متن را تأیید نمی‌کند."
+    ]
+  },
+  "detection_result": {
+    "input_type": "text",
+    "language": "fa",
+    "character_count": 107,
+    "word_count": 19,
+    "status": "insufficient",
+    "classification": "inconclusive",
+    "estimated_ai_probability": null,
+    "score_kind": "none",
+    "model_name": null,
+    "model_version": null,
+    "model_evaluation_summary": null,
+    "linguistic_observations": [
+      {
+        "language": "fa",
+        "word_count": 19,
+        "character_count": 107,
+        "sentence_count": 4,
+        "paragraph_count": 2,
+        "average_sentence_words": 4.75,
+        "sentence_length_std": 3.56,
+        "paragraph_length_std": 1.5,
+        "lexical_diversity": 0.8947,
+        "repeated_bigram_ratio": 0.0,
+        "punctuation_ratio": 0.0374,
+        "zwnj_ratio": 0.0187
+      }
+    ],
+    "limitations": [
+      "این ابزار منشأ متن را اثبات نمی‌کند و نباید به‌تنهایی مبنای تصمیم تنبیهی باشد.",
+      "مشاهدات سبک‌شناختی نشانه قطعی تولید با هوش مصنوعی نیستند.",
+      "متن کمتر از آستانه آزمایشی 90 واژه است؛ شواهد کافی نیست."
+    ],
+    "raw_score": null,
+    "timestamp": "2026-11-24T13:27:23.410004+00:00",
+    "segments": []
+  },
+  "academic_quality_result": {
+    "status": "provisional",
+    "rubric_version": "1.0",
+    "axes": [
+      {
+        "name": "عنوان و چکیده",
+        "state": "observed",
+        "rationale": "وجود عنوان و طول چکیده با الگوی انتخاب‌شده بررسی شد.",
+        "evidence": [
+          "title · 1",
+          "abstract_words · 6"
+        ],
+        "score": 1,
+        "score_range": [
+          0,
+          2
+        ],
+        "id": "abstract"
+      },
+      {
+        "name": "پرسش پژوهش",
+        "state": "not_assessable",
+        "rationale": "وضوح و اهمیت پرسش پژوهش به بررسی معنایی نیاز دارد.",
+        "evidence": [],
+        "score": null,
+        "score_range": [
+          0,
+          2
+        ],
+        "id": "question"
+      },
+      {
+        "name": "چارچوب نظری",
+        "state": "not_assessable",
+        "rationale": "تناسب و کفایت چارچوب نظری به داوری تخصصی نیاز دارد.",
+        "evidence": [],
+        "score": null,
+        "score_range": [
+          0,
+          2
+        ],
+        "id": "theory"
+      },
+      {
+        "name": "روش‌شناسی",
+        "state": "observed",
+        "rationale": "شناسایی بخش روش یک نشانه ساختاری است. طراحی پژوهش و تکرارپذیری به داوری نیاز دارد.",
+        "evidence": [
+          "methods · 1"
+        ],
+        "score": null,
+        "score_range": [
+          0,
+          2
+        ],
+        "id": "methods"
+      },
+      {
+        "name": "استدلال و نتیجه‌گیری",
+        "state": "not_assessable",
+        "rationale": "پشتیبانی داده‌ها از ادعاها و نتیجه‌گیری به داوری نیاز دارد.",
+        "evidence": [],
+        "score": null,
+        "score_range": [
+          0,
+          2
+        ],
+        "id": "argument"
+      },
+      {
+        "name": "ساختار مقاله",
+        "state": "observed",
+        "rationale": "بخش‌های شناسایی‌شده با الگوی مقاله مقایسه شدند.",
+        "evidence": [
+          "✓ abstract",
+          "✓ introduction",
+          "✓ method",
+          "✓ references",
+          "— results",
+          "— conclusion"
+        ],
+        "score": 1,
+        "score_range": [
+          0,
+          2
+        ],
+        "id": "structure"
+      },
+      {
+        "name": "نگارش و خوانایی",
+        "state": "observed",
+        "rationale": "تعداد جمله‌های بلند یک سرنخ برای بازبینی نگارشی است.",
+        "evidence": [
+          "sentences · 4",
+          "long_sentences · 0"
+        ],
+        "score": null,
+        "score_range": [
+          0,
+          2
+        ],
+        "id": "clarity"
+      },
+      {
+        "name": "ارجاع‌ها و منابع",
+        "state": "observed",
+        "rationale": "قالب DOI و تطابق شماره ارجاع‌ها در فهرست شماره‌دار بررسی شد.",
+        "evidence": [
+          "numeric_citations · 0",
+          "numbered_references · 1",
+          "unmatched_numeric_citations · 0",
+          "doi_candidates · 1",
+          "doi_syntax_flags · 0"
+        ],
+        "score": null,
+        "score_range": [
+          0,
+          2
+        ],
+        "id": "references"
+      }
+    ],
+    "limitations": [
+      "این بررسی قاعده‌محور و مقدماتی است. اعتبار علمی و صحت منابع به داوری نیاز دارد.",
+      "ارزیاب معنایی محلی پیکربندی نشده است."
+    ]
+  },
+  "limitations": [
+    "نبود شواهد قابل بررسی، انسانی بودن متن را تأیید نمی‌کند.",
+    "این ابزار منشأ متن را اثبات نمی‌کند و نباید به‌تنهایی مبنای تصمیم تنبیهی باشد.",
+    "مشاهدات سبک‌شناختی نشانه قطعی تولید با هوش مصنوعی نیستند.",
+    "متن کمتر از آستانه آزمایشی 90 واژه است؛ شواهد کافی نیست.",
+    "این بررسی قاعده‌محور و مقدماتی است. اعتبار علمی و صحت منابع به داوری نیاز دارد.",
+    "ارزیاب معنایی محلی پیکربندی نشده است.",
+    "برای تصمیم دانشگاهی، گزارش و سند اصلی باید به‌صورت انسانی بازبینی شوند."
+  ],
+  "review_required": true,
+  "model_versions": {},
+  "timestamps": {
+    "started_at": "2026-11-24T13:27:23.408691+00:00",
+    "completed_at": "2026-11-24T13:27:23.410004+00:00"
+  },
+  "human_review_status": "pending",
+  "review_notes": "",
+  "duration_seconds": 0.0,
+  "ledger_receipt": {
+    "sequence": 1,
+    "file_hash": "1879a07431ef8eb881b6d39f08f5cc9edc1abc786e2b3fcac3b3dc311994f931",
+    "previous_hash": "",
+    "entry_hash": "c61cdd7ef2247126c171bfaed9020e451e20adf8208558bc42fc96fd881a2deb",
+    "timestamp": "2026-11-24T13:27:23.410004+00:00",
+    "analysis_id": "40f95af8-d07c-451a-b5b7-e6c71ddb63c1",
+    "status": "not_checked"
+  }
+}

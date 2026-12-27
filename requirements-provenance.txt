@@ -1,0 +1,3 @@
+# Optional C2PA verifier. Install from a verified local wheelhouse for offline operation.
+# Apache-2.0 OR MIT. No dependency on this package in src.inference or base requirements.
+c2pa-python==0.39.0

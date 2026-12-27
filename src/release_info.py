@@ -1,0 +1,10 @@
+"""Identity for the local professor-demonstration build."""
+
+PRODUCT_NAME = "ArticleDetector"
+DISPLAY_NAME = "سنجش مقاله دانشگاهی"
+RELEASE_VERSION = "0.4.2"
+RELEASE_CHANNEL = "professor-demo-research"
+BUILD_DATE = "2026-12-27"
+SOURCE_REVISION = "Style ensemble working-tree snapshot (2026-12-27)"
+PDF_WORKER_EXECUTABLE = "ArticleDetectorPdfWorker.exe"
+C2PA_WORKER_EXECUTABLE = "ArticleDetectorC2paWorker.exe"

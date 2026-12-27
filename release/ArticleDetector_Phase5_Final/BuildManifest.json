@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "product": "ArticleDetector",
+  "release_version": "0.1.0",
+  "release_channel": "professor-demo",
+  "build_date": "2026-11-24",
+  "built_at_utc": "2026-11-24T17:49:21+00:00",
+  "source_revision": "0fd328cda6ab48d184323af2d1ddce23fd6122dc (working-tree snapshot)",
+  "platform": {
+    "system": "Windows",
+    "machine": "AMD64",
+    "bits": 64
+  },
+  "python_version": "3.12.10",
+  "pyinstaller_version": "6.22.3",
+  "dependency_lock_sha256": "a1b910bc3051cfa9fa09c1d76345645eb78f1c148640792f2ea36b1e647c5345",
+  "build_lock_sha256": "b1faa44c5c0b2b93998e37c1abe80d26eeb7c94ebfd52b8e2ebba996102be5d4",
+  "executables_sha256": {
+    "ArticleDetector.exe": "d06b01d062ca5c11a9e0be94b6a18f475b01716604d4e2c3b7ef728172ae0545",
+    "ArticleDetectorPdfWorker.exe": "88acce078a3761bccc4fb764fc1ea9c9fbe19cafdf18656aa1d4805e6615226b"
+  },
+  "runtime_network_service": "none"
+}

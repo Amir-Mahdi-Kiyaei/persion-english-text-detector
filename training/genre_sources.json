@@ -1,0 +1,38 @@
+{
+  "shek": {
+    "url": "https://raw.githubusercontent.com/rasoolims/Shekasteh/main/test.tsv",
+    "sha256": "8f896fd74cf65297c9753bffb852fa71953f99965da412f007e66e8f0cc7f41e"
+  },
+  "dev": {
+    "url": "https://raw.githubusercontent.com/rasoolims/Shekasteh/main/dev.tsv",
+    "sha256": "2b9b8a051891fffaa78dbdc21c1c047b6d4c328074d109b6867c05472cfa40fe"
+  },
+  "tiny": {
+    "url": "https://huggingface.co/datasets/taesiri/TinyStories-Farsi/resolve/main/TinyStoriesV2-GPT4-valid-Translated-To-Farsi-w-Claude-2.0.csv",
+    "sha256": "1f93af97adc4cc7fd686887cdc932478ac860ee2b34fc5d3e55c338a5731acff"
+  },
+  "collab": {
+    "url": "https://huggingface.co/datasets/saranya132/CollabStory/resolve/main/1_author.csv",
+    "sha256": "b9b23798c786b8ed7eb072185ffac5e5e52e97d08fd29e2d8cf3648ce478efcc"
+  },
+  "tone": {
+    "url": "https://huggingface.co/datasets/MCINext/synthetic-persian-chatbot-tone-user-classification/resolve/main/train.jsonl",
+    "sha256": "665a599911bee17bf20abfca00b186043fe008f7202c4d31720b95ae85e5d0e4"
+  },
+  "cpers": {
+    "url": "https://huggingface.co/datasets/teias-ai/CPers/resolve/main/CPers.csv",
+    "sha256": "a0372ec1672eb4b2445d3cba1117f0467d653747917ee137bda5ad5cf72ee49a"
+  },
+  "reddit": {
+    "url": "https://huggingface.co/datasets/Hello-SimpleAI/HC3/resolve/main/reddit_eli5.jsonl",
+    "sha256": "448cebaf7fdf27560daf6cc87cc1464be4988cf8110c0ec40c40b21c2c0193db"
+  },
+  "mizan": {
+    "url": "https://raw.githubusercontent.com/omidkashefi/Mizan/master/mizan.zip",
+    "sha256": "a5ccd716cb4379df0724b892edf90a31fc86d8f524288b7877cd288f35607117"
+  },
+  "dpo": {
+    "url": "https://huggingface.co/datasets/myrkur/persian-dpo/resolve/main/output_dpo.csv.gzip",
+    "sha256": "f1a8586f28d41bc85839741cae2e445ccb7a950cc94fb9b744508c6887b35356"
+  }
+}

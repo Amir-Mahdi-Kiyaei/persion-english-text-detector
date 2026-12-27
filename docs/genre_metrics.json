@@ -1,0 +1,248 @@
+{
+  "fa": {
+    "mix": [
+      0.3,
+      0.5,
+      0.2
+    ],
+    "midpoint": 0.5250000000000001,
+    "low": 0.34210918370922605,
+    "high": 0.7078908162907742,
+    "weights": [
+      0.03,
+      0.21,
+      0.06,
+      0.5,
+      0.2
+    ],
+    "sources": [
+      {
+        "mizan": 1714,
+        "tiny": 1735,
+        "cpers": 515,
+        "shek": 948,
+        "tone": 1266,
+        "dpo-good": 1424,
+        "dpo-output": 1179
+      },
+      {
+        "mizan": 320,
+        "tiny": 293,
+        "cpers": 80,
+        "shek": 180,
+        "tone": 161,
+        "dpo-good": 209,
+        "dpo-output": 165
+      },
+      {
+        "mizan": 520,
+        "tiny": 522,
+        "cpers": 179,
+        "shek": 260,
+        "tone": 373,
+        "dpo-good": 399,
+        "dpo-output": 314
+      }
+    ],
+    "original": {
+      "old": {
+        "n": 800,
+        "human": 200,
+        "human_as_ai": 11,
+        "ai_as_human": 20,
+        "balanced_accuracy": 0.9558333333333333,
+        "accuracy": 0.96125,
+        "auc": 0.9922500000000001
+      },
+      "new": {
+        "n": 800,
+        "human": 200,
+        "human_as_ai": 16,
+        "ai_as_human": 16,
+        "balanced_accuracy": 0.9466666666666668,
+        "accuracy": 0.96,
+        "auc": 0.9908166666666667
+      }
+    },
+    "extra": {
+      "old": {
+        "n": 2567,
+        "human": 959,
+        "human_as_ai": 24,
+        "ai_as_human": 1268,
+        "balanced_accuracy": 0.5932083586239812,
+        "accuracy": 0.4966887417218543,
+        "auc": 0.6940843229109924
+      },
+      "new": {
+        "n": 2567,
+        "human": 959,
+        "human_as_ai": 6,
+        "ai_as_human": 67,
+        "balanced_accuracy": 0.9760384080639555,
+        "accuracy": 0.9715621347876899,
+        "auc": 0.9979229244808283
+      }
+    },
+    "story": {
+      "old": {
+        "n": 1755,
+        "human": 520,
+        "human_as_ai": 12,
+        "ai_as_human": 962,
+        "balanced_accuracy": 0.5989878542510121,
+        "accuracy": 0.445014245014245,
+        "auc": 0.7131828090937402
+      },
+      "new": {
+        "n": 1755,
+        "human": 520,
+        "human_as_ai": 1,
+        "ai_as_human": 57,
+        "balanced_accuracy": 0.9759615384615385,
+        "accuracy": 0.9669515669515669,
+        "auc": 0.9981158517595765
+      }
+    },
+    "conversation_and_personal": {
+      "old": {
+        "n": 812,
+        "human": 439,
+        "human_as_ai": 12,
+        "ai_as_human": 306,
+        "balanced_accuracy": 0.5761449064715689,
+        "accuracy": 0.6083743842364532,
+        "auc": 0.6635052855930185
+      },
+      "new": {
+        "n": 812,
+        "human": 439,
+        "human_as_ai": 5,
+        "ai_as_human": 10,
+        "balanced_accuracy": 0.9809004134426891,
+        "accuracy": 0.9815270935960592,
+        "auc": 0.9987969245238081
+      }
+    }
+  },
+  "en": {
+    "mix": [
+      0.0,
+      0.6,
+      0.4
+    ],
+    "midpoint": 0.5800000000000003,
+    "low": 0.3564124259639917,
+    "high": 0.8035875740360089,
+    "weights": [
+      0.0,
+      0.0,
+      0.0,
+      0.6,
+      0.4
+    ],
+    "sources": [
+      {
+        "collab-mistral": 883,
+        "collab-olmo": 882,
+        "collab-llama": 884,
+        "collab-gemma": 874,
+        "eli5": 1947
+      },
+      {
+        "collab-olmo": 116,
+        "collab-mistral": 128,
+        "collab-llama": 114,
+        "collab-gemma": 132,
+        "eli5": 256
+      },
+      {
+        "collab-mistral": 187,
+        "collab-gemma": 191,
+        "collab-olmo": 202,
+        "collab-llama": 202,
+        "eli5": 592
+      }
+    ],
+    "original": {
+      "old": {
+        "n": 932,
+        "human": 232,
+        "human_as_ai": 9,
+        "ai_as_human": 12,
+        "balanced_accuracy": 0.9720320197044334,
+        "accuracy": 0.9774678111587983,
+        "auc": 0.995301724137931
+      },
+      "new": {
+        "n": 932,
+        "human": 232,
+        "human_as_ai": 4,
+        "ai_as_human": 24,
+        "balanced_accuracy": 0.9742364532019705,
+        "accuracy": 0.9699570815450643,
+        "auc": 0.9956342364532019
+      }
+    },
+    "extra": {
+      "old": {
+        "n": 1374,
+        "human": 685,
+        "human_as_ai": 644,
+        "ai_as_human": 4,
+        "balanced_accuracy": 0.5270242496795313,
+        "accuracy": 0.5283842794759825,
+        "auc": 0.6838494379879865
+      },
+      "new": {
+        "n": 1374,
+        "human": 685,
+        "human_as_ai": 17,
+        "ai_as_human": 40,
+        "balanced_accuracy": 0.9585636646785249,
+        "accuracy": 0.9585152838427947,
+        "auc": 0.9943555136503766
+      }
+    },
+    "story": {
+      "old": {
+        "n": 782,
+        "human": 390,
+        "human_as_ai": 383,
+        "ai_as_human": 3,
+        "balanced_accuracy": 0.505147828362114,
+        "accuracy": 0.5063938618925832,
+        "auc": 0.5643903715332286
+      },
+      "new": {
+        "n": 782,
+        "human": 390,
+        "human_as_ai": 7,
+        "ai_as_human": 17,
+        "balanced_accuracy": 0.9693419675562532,
+        "accuracy": 0.969309462915601,
+        "auc": 0.995970695970696
+      }
+    },
+    "conversation_and_personal": {
+      "old": {
+        "n": 592,
+        "human": 295,
+        "human_as_ai": 261,
+        "ai_as_human": 1,
+        "balanced_accuracy": 0.5559436169605662,
+        "accuracy": 0.5574324324324325,
+        "auc": 0.8267305826627862
+      },
+      "new": {
+        "n": 592,
+        "human": 295,
+        "human_as_ai": 10,
+        "ai_as_human": 23,
+        "balanced_accuracy": 0.9443303087370885,
+        "accuracy": 0.9442567567567568,
+        "auc": 0.9919762597728699
+      }
+    }
+  }
+}
