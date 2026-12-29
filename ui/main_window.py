@@ -379,7 +379,9 @@ class MainWindow(QMainWindow):
 
     def _update_ui_font_status(self) -> None:
         family = self.theme.preferred_family()
-        if family and family.lower().startswith("iranyekan"):
+        if family == "Vazirmatn":
+            self.settings_page.ui_font_status.setText("فونت پیش‌فرض برنامه وزیرمتن است.")
+        elif family and family.lower().startswith("iranyekan"):
             self.settings_page.ui_font_status.setText(
                 f"{family} از فونت‌های نصب‌شده انتخاب شد؛ فایل فونت در بسته برنامه قرار ندارد."
             )
@@ -1276,6 +1278,8 @@ class MainWindow(QMainWindow):
         has_records = self.history_total > 0
         self.overview.recent.setVisible(bool(recent))
         self.overview.empty.setVisible(not recent)
+        self.overview.empty_icon.setVisible(not recent)
+        self.overview.chart_panel.setVisible(bool(self.overview.chart.values))
         self.overview.library.setEnabled(has_records)
         self._fill_history_table(self.overview.recent, recent[:5], show_id=False)
         self._fill_history_table(self.library.results, records, show_id=True)

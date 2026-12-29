@@ -26,6 +26,22 @@ def test_long_sentences_preserve_boundaries():
     assert sum(p.word_count for p in parts) == 291
 
 
+@pytest.mark.parametrize("word", ["واژه", "word"])
+@pytest.mark.parametrize("lengths", [(12, 72, 10), (18, 240), (240, 13), (251,)])
+def test_short_edges_share_a_window_without_losing_words(word, lengths):
+    text = "\n\n".join(" ".join([word] * n) for n in lengths)
+    segments = segment_text(text)
+    assert all(35 <= s.word_count <= 240 and s.analyzable for s in segments)
+    assert sum(s.word_count for s in segments) == sum(lengths)
+    assert all(s.text in text for s in segments)
+    assert [w for s in segments for w in s.text.split()] == text.split()
+
+
+def test_short_foreign_tail_keeps_its_own_language():
+    parts = segment_text("متن " * 50 + "\n\n" + "example " * 10)
+    assert [(s.language, s.analyzable) for s in parts] == [("fa", True), ("en", False)]
+
+
 @pytest.mark.parametrize("classification,words,complete,expected", [
     ("ai_like", 60, True, "ai_like"), ("human_like", 60, True, "conflict"),
     ("inconclusive", 120, True, "inconclusive"), ("ai_like", 60, False, "partial"),

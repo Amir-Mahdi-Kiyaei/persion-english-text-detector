@@ -9,7 +9,7 @@ from random import Random
 import re
 import zipfile
 
-from src.style_signal import clean
+from src.style_signal import tidy
 from src.utils import count_words
 from src.corpus_split import _words
 
@@ -20,13 +20,6 @@ def verify(root):
         with (root / key).open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != meta["sha256"]:
                 raise ValueError("Snapshot mismatch: " + key)
-
-
-def tidy(text):
-    text = clean(text).replace("<newline>", " ").replace("’", "'")
-    text = re.sub(r"\s+([.?!,;:،؟؛])", r"\1", text)
-    text = re.sub(r"\s+(n't|'s|'ve|'m|'re|'ll|'d)\b", r"\1", text)
-    return " ".join(text.split())
 
 
 def excerpt(text, length, rng):

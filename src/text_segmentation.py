@@ -67,14 +67,25 @@ def segment_text(text: str, max_words: int = 240, min_words: int = 35) -> list[S
             offset = pos + len(piece)
             words = count_words(piece)
             language = detect_language(piece)
-            if segments and words < min_words and language in {"fa", "en"}:
+            if segments and language in {"fa", "en"}:
                 previous = segments[-1]
                 if (previous.language == language and previous.word_count + words <= max_words
-                        and not previous.analyzable):
+                        and (not previous.analyzable or words < min_words)):
                     previous.text += gap + piece
                     previous.word_count += words
                     previous.analyzable = previous.word_count >= min_words
                     continue
+                # Share a full window with its short neighbour, keeping exact source spans.
+                total = previous.word_count + words
+                if (previous.language == language and total >= 2 * min_words
+                        and (not previous.analyzable or words < min_words)):
+                    combined = previous.text + gap + piece
+                    boundary = list(WORD_RE.finditer(combined))[total // 2].start()
+                    previous.text = combined[:boundary].rstrip()
+                    previous.word_count = total // 2
+                    previous.analyzable = True
+                    piece = combined[boundary:]
+                    words = total - previous.word_count
             segments.append(
                 Segment(
                     segment_id=len(segments) + 1,

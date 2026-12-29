@@ -47,7 +47,7 @@ def test_default_label_and_reports(word, language, tmp_path):
     assert detection.research_predictions == []
     decision = detection.model_decision
     assert decision.threshold == load_expert(language)["midpoint"]
-    assert decision.model == "Style Ensemble 2.0"
+    assert decision.model == "Style Ensemble 3.1"
     assert decision.label in {"هوش مصنوعی", "انسانی"}
     assert detection.classification == "inconclusive"
     assert decision.label in render_html(result)

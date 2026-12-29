@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 from pathlib import Path
 
-from PyQt5.QtCore import QPointF, Qt, pyqtSignal
+from PyQt5.QtCore import QSize, QPointF, Qt, pyqtSignal
 from PyQt5.QtGui import QColor, QFontDatabase, QIcon, QPainter, QPainterPath, QPen, QPixmap, QTextCursor
 from PyQt5.QtWidgets import (
     QCheckBox,
@@ -23,19 +23,19 @@ from PyQt5.QtWidgets import (
 
 
 LIGHT = {
-    "canvas": "#F6F8FC", "surface": "#FFFFFF", "raised": "#EFF4FA",
-    "text": "#142033", "muted": "#526177", "border": "#D8E2EF",
-    "sidebar": "#101B2B", "active": "#223A59", "side_text": "#CCD8E7",
-    "primary": "#2563EB", "primary_hover": "#1D4ED8", "on_primary": "#FFFFFF",
-    "accent": "#0F766E", "accent_surface": "#E8F5F2", "focus": "#2563EB",
+    "canvas": "#F6F8FC", "surface": "#FFFFFF", "raised": "#F1F1FA",
+    "text": "#252540", "muted": "#63667F", "border": "#E3E4F0",
+    "sidebar": "#FFFFFF", "active": "#EEEAFE", "side_text": "#555873",
+    "primary": "#6452BC", "primary_hover": "#5341AA", "on_primary": "#FFFFFF",
+    "accent": "#197566", "accent_surface": "#E2F6F0", "focus": "#6452BC",
     "warning": "#925006", "warning_surface": "#FFF5E6", "error": "#B91C1C",
-    "error_surface": "#FEF0EF", "success": "#15803D", "disabled": "#DFE6F0",
+    "error_surface": "#FEF0EF", "success": "#15803D", "disabled": "#E9EAF2",
 }
 DARK = {
-    "canvas": "#0C1422", "surface": "#142033", "raised": "#1C2A41",
+    "canvas": "#0C1422", "surface": "#252540", "raised": "#1C2A41",
     "text": "#EDF3FC", "muted": "#B5C3D6", "border": "#344760",
-    "sidebar": "#090F1A", "active": "#223A59", "side_text": "#CDD8E8",
-    "primary": "#7EABFF", "primary_hover": "#A1C1FF", "on_primary": "#0A1527",
+    "sidebar": "#14192D", "active": "#353256", "side_text": "#CDD8E8",
+    "primary": "#BDB2FF", "primary_hover": "#D3CBFF", "on_primary": "#0A1527",
     "accent": "#6EDAC8", "accent_surface": "#18383A", "focus": "#9CBEFF",
     "warning": "#F6C473", "warning_surface": "#3B3023", "error": "#FFAAA5",
     "error_surface": "#402A31", "success": "#91D8A8", "disabled": "#2A3B52",
@@ -49,6 +49,8 @@ DESIGN_TOKENS = {
 }
 
 _ICON_PATHS = {
+    "moon": '<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z"/>',
+    "plus": '<path d="M5 12h14 M12 5v14"/>',
     "article": '<path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/>',
     "overview": '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
     "workspace": '<path d="M5 6h5l2 2h7v12H5z M12 11v6 M9 14h6"/>',
@@ -65,7 +67,7 @@ _ICON_PATHS = {
 }
 
 
-def icon(name: str, color: str = "#CCD8E7", size: int = 18) -> QIcon:
+def icon(name: str, color: str = "#555873", size: int = 18) -> QIcon:
     shape = _ICON_PATHS[name].replace("currentColor", color)
     art = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" '
@@ -122,6 +124,10 @@ class ThemeManager:
         self.colors = LIGHT
         self.template = Path(__file__).with_name("styles.qss").read_text(encoding="utf-8")
         self.font_database = QFontDatabase()
+        if "Vazirmatn" not in self.font_database.families():
+            for weight in ("Regular", "Bold"):
+                path = Path(__file__).with_name(f"Vazirmatn-{weight}.ttf")
+                QFontDatabase.addApplicationFont(str(path))
         self.application_font_id = -1
         self.application_font_path = ""
         self.application_font_family = ""
@@ -168,7 +174,7 @@ class ThemeManager:
         if self.application_font_family:
             return self.application_font_family
         installed = set(self.font_database.families())
-        for family in ("IRANYekanX", "IRANYekan", "Tahoma", "Segoe UI", "Arial"):
+        for family in ("Vazirmatn", "IRANYekanX", "IRANYekan", "Tahoma", "Segoe UI", "Arial"):
             if family in installed:
                 return family
         return ""
@@ -181,9 +187,17 @@ class ThemeManager:
             stylesheet = stylesheet.replace(f"@{key}@", color)
         for key, value in DESIGN_TOKENS.items():
             stylesheet = stylesheet.replace(f"@{key}@", value)
+        for control in self.window.findChildren(QPushButton):
+            symbol = control.property("symbol")
+            if symbol:
+                color = "on_primary" if control.property("role") == "primary" else "muted"
+                glyph = icon(symbol, self.colors[color], 36)
+                glyph.addPixmap(icon(symbol, self.colors["primary"], 36).pixmap(36), QIcon.Normal, QIcon.On)
+                control.setIcon(glyph)
+                control.setIconSize(QSize(20, 20))
         self.window.setStyleSheet(stylesheet)
         font = self.window.font()
-        font.setPointSize(10)
+        font.setPointSize(11)
         family = self.preferred_family()
         if family:
             font.setFamily(family)
@@ -216,9 +230,14 @@ class AppSidebar(QFrame):
         layout.setSpacing(5)
         masthead = QHBoxLayout()
         self.brand = label("سنجش مقاله", "brand")
+        self.logo = label("", "logo")
+        self.logo.setFixedSize(36, 36)
+        self.logo.setAlignment(Qt.AlignCenter)
+        self.logo.setPixmap(icon("report", "#FFFFFF", 24).pixmap(24))
+        masthead.addWidget(self.logo)
         masthead.addWidget(self.brand, 1)
         self.collapse_button = button("", "collapse")
-        self.collapse_button.setIcon(icon("menu"))
+        self.collapse_button.setProperty("symbol", "menu")
         self.collapse_button.setAccessibleName("باز و بسته کردن نوار ناوبری")
         self.collapse_button.setToolTip(self.collapse_button.accessibleName())
         self.collapse_button.clicked.connect(self.toggle)
@@ -226,8 +245,10 @@ class AppSidebar(QFrame):
         layout.addLayout(masthead)
         layout.addSpacing(16)
         for key, title in pages:
+            if key in ("report", "models"):
+                layout.addSpacing(12)
             nav = button(title, "nav")
-            nav.setIcon(icon(key))
+            nav.setProperty("symbol", key)
             nav.setToolTip(title)
             nav.setAccessibleName(title)
             nav.setCheckable(True)
@@ -245,9 +266,13 @@ class AppSidebar(QFrame):
         self.setFixedWidth(62 if self.collapsed else 208)
         margin = 5 if self.collapsed else 12
         self.content_layout.setContentsMargins(margin, 20, margin, 16)
+        self.logo.setVisible(not self.collapsed)
         self.brand.setVisible(not self.collapsed)
         self.local_status.setVisible(not self.collapsed)
         for nav in self.page_buttons.values():
+            nav.setProperty("compact", self.collapsed)
+            nav.style().unpolish(nav)
+            nav.style().polish(nav)
             nav.setText("" if self.collapsed else nav.accessibleName())
 
     def select(self, key: str) -> None:
@@ -266,10 +291,12 @@ class AppTopbar(QFrame):
         row.setSpacing(8)
         self.breadcrumb = label("", "breadcrumb", wrap=False)
         row.addWidget(self.breadcrumb, 1)
-        self.search = button("جست‌وجو")
+        self.search = button("جست‌وجو", "tool")
+        self.search.setProperty("symbol", "search")
         self.search.setToolTip("جست‌وجو (Ctrl+F)")
         row.addWidget(self.search)
-        self.theme = button("تم تیره")
+        self.theme = button("تم تیره", "tool")
+        self.theme.setProperty("symbol", "moon")
         self.theme.setAccessibleName("تغییر تم")
         row.addWidget(self.theme)
 
@@ -283,8 +310,8 @@ class Page(QScrollArea):
         self.content = QWidget()
         self.setWidget(self.content)
         self.body = QVBoxLayout(self.content)
-        self.body.setContentsMargins(22, 18, 22, 20)
-        self.body.setSpacing(12)
+        self.body.setContentsMargins(26, 16, 26, 24)
+        self.body.setSpacing(16)
         self.heading = QHBoxLayout()
         self.title = label(title, "pageTitle")
         self.heading.addWidget(self.title, 1)
@@ -299,7 +326,7 @@ class Panel(QFrame):
         self.setObjectName("panel")
         self.setAttribute(Qt.WA_StyledBackground)
         self.layout = QVBoxLayout(self)
-        self.layout.setContentsMargins(16, 12, 16, 12)
+        self.layout.setContentsMargins(18, 14, 18, 14)
         self.layout.setSpacing(8)
         if title:
             self.layout.addWidget(label(title, "panelTitle"))
@@ -307,10 +334,53 @@ class Panel(QFrame):
             self.layout.addWidget(label(summary, "muted"))
 
 
+class DocumentArt(QWidget):
+    """Scalable illustration in the overview header."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.setFixedSize(220, 142)
+
+    def paintEvent(self, event) -> None:
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(QColor("#B4E6DD"))
+        painter.drawEllipse(53, 12, 118, 118)
+        painter.translate(106, 70)
+        for angle, color in ((-16, "#9F93EB"), (9, "#FFFFFF")):
+            painter.save()
+            painter.rotate(angle)
+            painter.setBrush(QColor(color))
+            painter.drawRoundedRect(-37, -49, 74, 98, 8, 8)
+            painter.restore()
+        painter.rotate(9)
+        for y, width in ((-30, 25), (-14, 50), (-4, 43), (6, 48), (16, 32)):
+            painter.setBrush(QColor("#7763CB" if y == -30 else "#DCD9F6"))
+            painter.drawRoundedRect(-25, y, width, 5, 2, 2)
+        painter.setPen(QPen(QColor("#4F438E"), 7, Qt.SolidLine, Qt.RoundCap))
+        painter.drawLine(49, 34, 70, 50)
+        painter.setBrush(QColor("#E2FAF1"))
+        painter.drawEllipse(10, -5, 45, 45)
+        painter.setPen(QPen(QColor("#228D7D"), 4, Qt.SolidLine, Qt.RoundCap))
+        painter.drawLine(23, 18, 30, 24)
+        painter.drawLine(30, 24, 41, 10)
+        painter.setPen(Qt.NoPen)
+        for x, y, radius in ((-78, -21, 5), (65, -46, 4), (80, -23, 7), (-67, 45, 3)):
+            painter.setBrush(QColor("#9986E5"))
+            painter.drawEllipse(QPointF(x, y), radius, radius)
+
+
 class MetricCard(Panel):
     def __init__(self, title: str) -> None:
         super().__init__()
-        self.layout.addWidget(label(title, "muted"))
+        row = QHBoxLayout()
+        self.mark = label()
+        self.mark.setFixedSize(32, 32)
+        self.mark.setAlignment(Qt.AlignCenter)
+        row.addWidget(self.mark)
+        row.addWidget(label(title, "muted"), 1)
+        self.layout.addLayout(row)
         self.value = label("۰", "metricValue")
         self.layout.addWidget(self.value)
 
@@ -345,13 +415,13 @@ class FileDropzone(QFrame):
         mark = label("", "dropIcon")
         mark.setFixedSize(40, 40)
         mark.setAlignment(Qt.AlignCenter)
-        mark.setPixmap(icon("upload", "#2563EB", 22).pixmap(22, 22))
+        mark.setPixmap(icon("upload", "#6452BC", 22).pixmap(22, 22))
         layout.addWidget(mark)
         descriptions = QVBoxLayout()
         descriptions.addWidget(label("سند را اینجا رها کنید", "panelTitle"))
         descriptions.addWidget(label(f"PDF، DOCX یا TXT   ·   حداکثر {max_mb} مگابایت", "muted"))
         layout.addLayout(descriptions, 1)
-        self.choose_button = button("انتخاب فایل", "primary")
+        self.choose_button = button("انتخاب فایل")
         self.choose_button.setToolTip("انتخاب فایل (Ctrl+O)")
         layout.addWidget(self.choose_button)
 
@@ -413,6 +483,8 @@ def configure_table(table: QTableWidget, columns: list[str]) -> None:
     table.setEditTriggers(QTableWidget.NoEditTriggers)
     table.setSelectionBehavior(QTableWidget.SelectRows)
     table.setSelectionMode(QTableWidget.SingleSelection)
+    table.setShowGrid(False)
+    table.verticalHeader().setDefaultSectionSize(40)
     table.setAlternatingRowColors(True)
 
 
@@ -440,14 +512,19 @@ class DurationChart(QWidget):
         if not self.values:
             painter.drawText(self.rect(), Qt.AlignCenter, "پس از تحلیل، زمان‌های واقعی اینجا نمایش داده می‌شوند.")
             return
-        left, right, top, bottom = 42, self.width() - 12, 12, self.height() - 23
+        metrics = painter.fontMetrics()
+        line_height = metrics.height()
+        left = metrics.horizontalAdvance(f"{max(self.values):.2f}") + 12
+        right = self.width() - 12
+        top = line_height // 2
+        bottom = self.height() - line_height - 5
         maximum = max(max(self.values), 0.01)
         for ratio in (0.0, 0.5, 1.0):
             y = int(bottom - ratio * (bottom - top))
             painter.setPen(QColor(self.colors["border"]))
             painter.drawLine(left, y, right, y)
             painter.setPen(muted)
-            painter.drawText(0, y - 7, left - 6, 14, Qt.AlignRight | Qt.AlignVCenter, f"{ratio * maximum:.2f}")
+            painter.drawText(0, y - line_height // 2, left - 6, line_height, Qt.AlignRight | Qt.AlignVCenter, f"{ratio * maximum:.2f}")
         dx = (right - left) / max(1, len(self.values) - 1)
         points = [
             QPointF(left + index * dx, bottom - value / maximum * (bottom - top))
@@ -465,7 +542,8 @@ class DurationChart(QWidget):
         for point in points:
             painter.drawEllipse(point, 2.4, 2.4)
         painter.setPen(muted)
-        painter.drawText(left, bottom + 3, right - left, 16, Qt.AlignRight, "جدیدترین")
+        if len(points) > 1:
+            painter.drawText(left, bottom + 3, right - left, line_height, Qt.AlignRight, "جدیدترین")
 
 
 def checked_option(text: str) -> QCheckBox:

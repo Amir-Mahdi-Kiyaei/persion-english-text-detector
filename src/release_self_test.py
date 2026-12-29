@@ -84,7 +84,7 @@ def run_release_self_test(output_path: str | Path) -> int:
                 lang = "fa" if number == 1 else "en"
                 if detection.model_decision is None:
                     raise RuntimeError("missing document decision for " + lang)
-                if not any(p.language == lang and p.model_version == "2.0" and p.score_kind == "ensemble_score" and p.score is not None
+                if not any(p.language == lang and p.model_version == "3.1" and p.score_kind == "ensemble_score" and p.score is not None
                            for p in detection.research_predictions):
                     raise RuntimeError("ensemble inference failed for " + lang)
                 results["ensemble_" + lang] = {"status": "passed"}
