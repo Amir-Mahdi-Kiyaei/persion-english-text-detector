@@ -1,0 +1,416 @@
+{
+  "en": {
+    "audit": {
+      "total": {
+        "input": 1990,
+        "scored": 1979,
+        "human": 984,
+        "old_false_positive": 41,
+        "old_false_negative": 45,
+        "new_false_positive": 28,
+        "new_false_negative": 25,
+        "excluded": 11
+      },
+      "discussion": {
+        "input": 1990,
+        "scored": 1979,
+        "human": 984,
+        "old_false_positive": 41,
+        "old_false_negative": 45,
+        "new_false_positive": 28,
+        "new_false_negative": 25,
+        "excluded": 11
+      }
+    },
+    "public": {
+      "total": {
+        "input": 932,
+        "scored": 744,
+        "human": 76,
+        "old_false_positive": 2,
+        "old_false_negative": 18,
+        "new_false_positive": 2,
+        "new_false_negative": 18,
+        "excluded": 188
+      },
+      "general": {
+        "input": 932,
+        "scored": 744,
+        "human": 76,
+        "old_false_positive": 2,
+        "old_false_negative": 18,
+        "new_false_positive": 2,
+        "new_false_negative": 18,
+        "excluded": 188
+      }
+    },
+    "genre": {
+      "total": {
+        "input": 1374,
+        "scored": 1372,
+        "human": 683,
+        "old_false_positive": 17,
+        "old_false_negative": 40,
+        "new_false_positive": 11,
+        "new_false_negative": 25,
+        "excluded": 2
+      },
+      "collab-mistral": {
+        "input": 187,
+        "scored": 187,
+        "human": 93,
+        "old_false_positive": 4,
+        "old_false_negative": 5,
+        "new_false_positive": 4,
+        "new_false_negative": 4
+      },
+      "collab-gemma": {
+        "input": 191,
+        "scored": 190,
+        "human": 94,
+        "old_false_positive": 0,
+        "old_false_negative": 3,
+        "new_false_positive": 1,
+        "new_false_negative": 2,
+        "excluded": 1
+      },
+      "collab-olmo": {
+        "input": 202,
+        "scored": 202,
+        "human": 101,
+        "old_false_positive": 2,
+        "old_false_negative": 4,
+        "new_false_positive": 1,
+        "new_false_negative": 4
+      },
+      "collab-llama": {
+        "input": 202,
+        "scored": 202,
+        "human": 101,
+        "old_false_positive": 1,
+        "old_false_negative": 5,
+        "new_false_positive": 1,
+        "new_false_negative": 6
+      },
+      "eli5": {
+        "input": 592,
+        "scored": 591,
+        "human": 294,
+        "old_false_positive": 10,
+        "old_false_negative": 23,
+        "new_false_positive": 4,
+        "new_false_negative": 9,
+        "excluded": 1
+      }
+    },
+    "fresh": {
+      "total": {
+        "input": 2316,
+        "scored": 2309,
+        "human": 1151,
+        "old_false_positive": 35,
+        "old_false_negative": 59,
+        "new_false_positive": 25,
+        "new_false_negative": 34,
+        "excluded": 7
+      },
+      "story-llama": {
+        "input": 70,
+        "scored": 70,
+        "human": 35,
+        "old_false_positive": 1,
+        "old_false_negative": 1,
+        "new_false_positive": 0,
+        "new_false_negative": 0
+      },
+      "story-gemma": {
+        "input": 74,
+        "scored": 74,
+        "human": 37,
+        "old_false_positive": 0,
+        "old_false_negative": 1,
+        "new_false_positive": 1,
+        "new_false_negative": 1
+      },
+      "story-olmo": {
+        "input": 72,
+        "scored": 72,
+        "human": 36,
+        "old_false_positive": 0,
+        "old_false_negative": 3,
+        "new_false_positive": 1,
+        "new_false_negative": 3
+      },
+      "story-mistral": {
+        "input": 74,
+        "scored": 74,
+        "human": 37,
+        "old_false_positive": 1,
+        "old_false_negative": 2,
+        "new_false_positive": 2,
+        "new_false_negative": 2
+      },
+      "discussion": {
+        "input": 2026,
+        "scored": 2019,
+        "human": 1006,
+        "old_false_positive": 33,
+        "old_false_negative": 52,
+        "new_false_positive": 21,
+        "new_false_negative": 28,
+        "excluded": 7
+      }
+    }
+  },
+  "fa": {
+    "audit": {
+      "total": {
+        "input": 3510,
+        "scored": 3510,
+        "human": 520,
+        "old_false_positive": 2,
+        "old_false_negative": 329,
+        "new_false_positive": 3,
+        "new_false_negative": 125
+      },
+      "instruction-good": {
+        "input": 999,
+        "scored": 999,
+        "human": 0,
+        "old_false_positive": 0,
+        "old_false_negative": 147,
+        "new_false_positive": 0,
+        "new_false_negative": 53
+      },
+      "instruction-output": {
+        "input": 998,
+        "scored": 998,
+        "human": 0,
+        "old_false_positive": 0,
+        "old_false_negative": 164,
+        "new_false_positive": 0,
+        "new_false_negative": 66
+      },
+      "chat": {
+        "input": 993,
+        "scored": 993,
+        "human": 0,
+        "old_false_positive": 0,
+        "old_false_negative": 18,
+        "new_false_positive": 0,
+        "new_false_negative": 6
+      },
+      "literature": {
+        "input": 520,
+        "scored": 520,
+        "human": 520,
+        "old_false_positive": 2,
+        "old_false_negative": 0,
+        "new_false_positive": 3,
+        "new_false_negative": 0
+      }
+    },
+    "public": {
+      "total": {
+        "input": 800,
+        "scored": 768,
+        "human": 197,
+        "old_false_positive": 16,
+        "old_false_negative": 13,
+        "new_false_positive": 16,
+        "new_false_negative": 13,
+        "excluded": 32
+      },
+      "general": {
+        "input": 800,
+        "scored": 768,
+        "human": 197,
+        "old_false_positive": 16,
+        "old_false_negative": 13,
+        "new_false_positive": 16,
+        "new_false_negative": 13,
+        "excluded": 32
+      }
+    },
+    "genre": {
+      "total": {
+        "input": 2567,
+        "scored": 2567,
+        "human": 959,
+        "old_false_positive": 6,
+        "old_false_negative": 67,
+        "new_false_positive": 10,
+        "new_false_negative": 32
+      },
+      "mizan": {
+        "input": 520,
+        "scored": 520,
+        "human": 520,
+        "old_false_positive": 1,
+        "old_false_negative": 0,
+        "new_false_positive": 2,
+        "new_false_negative": 0
+      },
+      "tiny": {
+        "input": 522,
+        "scored": 522,
+        "human": 0,
+        "old_false_positive": 0,
+        "old_false_negative": 6,
+        "new_false_positive": 0,
+        "new_false_negative": 1
+      },
+      "cpers": {
+        "input": 179,
+        "scored": 179,
+        "human": 179,
+        "old_false_positive": 3,
+        "old_false_negative": 0,
+        "new_false_positive": 6,
+        "new_false_negative": 0
+      },
+      "shek": {
+        "input": 260,
+        "scored": 260,
+        "human": 260,
+        "old_false_positive": 2,
+        "old_false_negative": 0,
+        "new_false_positive": 2,
+        "new_false_negative": 0
+      },
+      "tone": {
+        "input": 373,
+        "scored": 373,
+        "human": 0,
+        "old_false_positive": 0,
+        "old_false_negative": 10,
+        "new_false_positive": 0,
+        "new_false_negative": 2
+      },
+      "dpo-good": {
+        "input": 399,
+        "scored": 399,
+        "human": 0,
+        "old_false_positive": 0,
+        "old_false_negative": 19,
+        "new_false_positive": 0,
+        "new_false_negative": 7
+      },
+      "dpo-output": {
+        "input": 314,
+        "scored": 314,
+        "human": 0,
+        "old_false_positive": 0,
+        "old_false_negative": 32,
+        "new_false_positive": 0,
+        "new_false_negative": 22
+      }
+    },
+    "long": {
+      "total": {
+        "input": 1340,
+        "scored": 1340,
+        "human": 764,
+        "old_false_positive": 29,
+        "old_false_negative": 2,
+        "new_false_positive": 3,
+        "new_false_negative": 2
+      },
+      "literature": {
+        "input": 500,
+        "scored": 500,
+        "human": 500,
+        "old_false_positive": 0,
+        "old_false_negative": 0,
+        "new_false_positive": 0,
+        "new_false_negative": 0
+      },
+      "blog": {
+        "input": 264,
+        "scored": 264,
+        "human": 264,
+        "old_false_positive": 29,
+        "old_false_negative": 0,
+        "new_false_positive": 3,
+        "new_false_negative": 0
+      },
+      "dpo-output": {
+        "input": 142,
+        "scored": 142,
+        "human": 0,
+        "old_false_positive": 0,
+        "old_false_negative": 2,
+        "new_false_positive": 0,
+        "new_false_negative": 2
+      },
+      "dpo-good": {
+        "input": 50,
+        "scored": 50,
+        "human": 0,
+        "old_false_positive": 0,
+        "old_false_negative": 0,
+        "new_false_positive": 0,
+        "new_false_negative": 0
+      },
+      "tiny": {
+        "input": 384,
+        "scored": 384,
+        "human": 0,
+        "old_false_positive": 0,
+        "old_false_negative": 0,
+        "new_false_positive": 0,
+        "new_false_negative": 0
+      }
+    },
+    "fresh": {
+      "total": {
+        "input": 1218,
+        "scored": 1216,
+        "human": 242,
+        "old_false_positive": 42,
+        "old_false_negative": 126,
+        "new_false_positive": 17,
+        "new_false_negative": 48,
+        "excluded": 2
+      },
+      "instruction-good": {
+        "input": 355,
+        "scored": 354,
+        "human": 0,
+        "old_false_positive": 0,
+        "old_false_negative": 58,
+        "new_false_positive": 0,
+        "new_false_negative": 16,
+        "excluded": 1
+      },
+      "instruction-output": {
+        "input": 372,
+        "scored": 372,
+        "human": 0,
+        "old_false_positive": 0,
+        "old_false_negative": 61,
+        "new_false_positive": 0,
+        "new_false_negative": 31
+      },
+      "chat": {
+        "input": 249,
+        "scored": 248,
+        "human": 0,
+        "old_false_positive": 0,
+        "old_false_negative": 7,
+        "new_false_positive": 0,
+        "new_false_negative": 1,
+        "excluded": 1
+      },
+      "personal": {
+        "input": 242,
+        "scored": 242,
+        "human": 242,
+        "old_false_positive": 42,
+        "old_false_negative": 0,
+        "new_false_positive": 17,
+        "new_false_negative": 0
+      }
+    }
+  }
+}

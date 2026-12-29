@@ -26,7 +26,7 @@ def load_narrative():
 
 def reconsider(text, decision, segments, limitations):
     if (decision is None or decision.classification != "human_like"
-            or decision.model != "Style Ensemble 2.0" or decision.words < 160
+            or decision.model not in {"Style Ensemble 2.0", "Style Ensemble 3.0", "Style Ensemble 3.1"} or decision.words < 160
             or len(text) > 24000 or any(s.language != "fa" for s in segments)
             or any(s.analyzable and not s.model_decision for s in segments)
             or not eligible(text)):

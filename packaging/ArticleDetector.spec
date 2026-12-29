@@ -14,6 +14,8 @@ datas = [
     (str(ROOT / "models" / "narrative_fa.joblib"), "models"),
     (str(ROOT / "models" / "model_metadata.json"), "models"),
     (str(ROOT / "ui" / "styles.qss"), "ui"),
+    (str(ROOT / "ui" / "Vazirmatn-*.ttf"), "ui"),
+    (str(ROOT / "ui" / "OFL.txt"), "ui"),
     (str(ROOT / "assets" / "article_detector_icon.png"), "assets"),
     (str(ROOT / "assets" / "article_detector.ico"), "assets"),
 ]

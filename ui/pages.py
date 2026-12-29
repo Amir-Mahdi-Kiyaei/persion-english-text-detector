@@ -25,6 +25,8 @@ from PyQt5.QtWidgets import (
 )
 
 from .components import (
+    DocumentArt,
+    icon,
     DocumentPreview,
     DurationChart,
     EvidenceCard,
@@ -58,10 +60,27 @@ def field(placeholder: str, *, technical: bool = False) -> QLineEdit:
 
 class OverviewPage(Page):
     def __init__(self) -> None:
-        super().__init__("نمای کلی", "وضعیت تحلیل و گزارش‌های همین نشست")
+        super().__init__("سنجش و تحلیل مقاله")
+        self.body.removeItem(self.heading)
+        banner = Panel()
+        banner.setObjectName("welcome")
+        row = QHBoxLayout()
+        intro = QVBoxLayout()
+        intro.addStretch()
+        intro.addLayout(self.heading)
+        intro.addWidget(label("متن فارسی یا انگلیسی را وارد کنید یا فایل مقاله را انتخاب کنید.", "muted"))
         self.start = button("تحلیل مقاله جدید", "primary")
-        self.heading.addWidget(self.start)
-        metrics = QGridLayout()
+        self.start.setProperty("symbol", "plus")
+        intro.addSpacing(6)
+        intro.addWidget(self.start, 0, Qt.AlignLeading)
+        intro.addStretch()
+        row.addLayout(intro, 1)
+        self.art = DocumentArt()
+        row.addWidget(self.art)
+        banner.layout.addLayout(row)
+        self.body.addWidget(banner)
+        self.metric_columns = 4
+        metrics = self.metric_grid = QGridLayout()
         metrics.setSpacing(10)
         self.metrics = {
             "total": MetricCard("مقالات تحلیل‌شده"),
@@ -70,22 +89,50 @@ class OverviewPage(Page):
             "duration": MetricCard("میانگین زمان تحلیل"),
         }
         for index, card in enumerate(self.metrics.values()):
+            symbol = ("article", "activity", "inspector", "history")[index]
+            color = ("#6550B3", "#18786B", "#AB622B", "#456EAC")[index]
+            card.mark.setPixmap(icon(symbol, color, 21).pixmap(21))
+            card.mark.setObjectName(symbol)
             metrics.addWidget(card, 0, index)
             metrics.setColumnStretch(index, 1)
         self.body.addLayout(metrics)
         chart = Panel("زمان تحلیل‌های اخیر (ثانیه)")
+        self.chart_panel = chart
         self.chart = DurationChart()
         chart.layout.addWidget(self.chart)
         self.body.addWidget(chart)
-        recent = Panel("گزارش‌های اخیر")
+        recent = Panel()
+        header = QHBoxLayout()
+        header.addWidget(label("گزارش‌های اخیر", "panelTitle"), 1)
+        self.library = button("مشاهده تاریخچه", "tool")
+        header.addWidget(self.library)
+        recent.layout.addLayout(header)
+        self.empty_icon = label()
+        self.empty_icon.setAlignment(Qt.AlignCenter)
+        self.empty_icon.setPixmap(icon("report", "#9689CE", 48).pixmap(48))
+        recent.layout.addStretch(0)
+        recent.layout.addWidget(self.empty_icon)
         self.empty = label("هنوز مقاله‌ای تحلیل نشده است.", "muted")
         self.empty.setAlignment(Qt.AlignCenter)
-        recent.layout.addWidget(self.empty, 1)
+        recent.layout.addWidget(self.empty)
+        recent.layout.addStretch(0)
         self.recent = table(["سند", "زمان ثبت", "وضعیت بازبینی", "تشخیص مدل"], 150)
+        self.recent.horizontalHeader().setSectionResizeMode(self.recent.horizontalHeader().Stretch)
         recent.layout.addWidget(self.recent, 1)
-        self.library = button("مشاهده تاریخچه")
-        recent.layout.addWidget(self.library, 0, Qt.AlignLeading)
+
         self.body.addWidget(recent, 1)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        width = event.size().width()
+        self.art.setVisible(width > 660)
+        columns = 2 if width < 800 else 4
+        if columns != self.metric_columns:
+            self.metric_columns = columns
+            for index, card in enumerate(self.metrics.values()):
+                self.metric_grid.removeWidget(card)
+                self.metric_grid.addWidget(card, index // columns, index % columns)
+                self.metric_grid.setColumnStretch(index, int(index < columns))
 
 
 class WorkspacePage(Page):
@@ -94,6 +141,7 @@ class WorkspacePage(Page):
         self.run = button("شروع تحلیل", "primary")
         self.batch = button("انتخاب دسته‌ای")
         self.batch.setToolTip("انتخاب حداکثر ۱۰ فایل محلی برای اجرای متوالی")
+        self.run.setProperty("symbol", "activity")
         self.heading.addWidget(self.batch)
         self.heading.addWidget(self.run)
         self.dropzone = FileDropzone(max_mb)
@@ -114,6 +162,7 @@ class WorkspacePage(Page):
         self.input_status = label("ورودی مستقیم", "muted")
         source.layout.addWidget(self.input_status)
         self.editor = QPlainTextEdit()
+        self.editor.setObjectName("articleEditor")
         self.editor.setMinimumHeight(170)
         self.editor.setAccessibleName("متن مقاله")
         self.editor.setPlaceholderText("متن فارسی یا انگلیسی را اینجا وارد کنید.")
@@ -217,7 +266,7 @@ class ReportPage(Page):
             "این نتیجه برای اثبات استفاده از هوش مصنوعی کافی نیست و به بررسی انسانی نیاز دارد.", "feedback",
         )
         summary.layout.addWidget(self.document)
-        self.decision = label("", "panelTitle")
+        self.decision = label("", "decision")
         self.decision_detail = label("", "feedback")
         summary.layout.addWidget(self.decision)
         summary.layout.addWidget(self.decision_detail)
@@ -555,7 +604,7 @@ class SettingsPage(Page):
         display.layout.addWidget(self.research_notice)
         font_row = QHBoxLayout()
         self.choose_ui_font = button("انتخاب فایل ایران‌یکان")
-        self.reset_ui_font = button("بازگشت به فونت سیستم")
+        self.reset_ui_font = button("فونت پیش‌فرض برنامه")
         font_row.addWidget(self.choose_ui_font)
         font_row.addWidget(self.reset_ui_font)
         font_row.addStretch(1)

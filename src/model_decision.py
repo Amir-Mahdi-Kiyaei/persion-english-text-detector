@@ -41,7 +41,7 @@ class ModelDecision:
 
     @classmethod
     def restore(cls, raw):
-        if isinstance(raw, dict) and raw.get("model") in ("Style Ensemble 1.0", "Style Ensemble 2.0", "Narrative FA 1.0"):
+        if isinstance(raw, dict) and raw.get("model") in ("Style Ensemble 1.0", "Style Ensemble 2.0", "Style Ensemble 3.0", "Style Ensemble 3.1", "Narrative FA 1.0"):
             try:
                 return cls(float(raw["score"]), float(raw["threshold"]), raw["words"], raw["model"])
             except (TypeError, ValueError, KeyError, OverflowError):

@@ -52,6 +52,14 @@ def clean(text):
     return unicodedata.normalize("NFC", text).translate(str.maketrans("يك", "یک")).strip()
 
 
+def tidy(text):
+    """Canonical spacing shared by the new features and the offline sampler."""
+    text = clean(text).replace("<newline>", " ").replace("’", "'")
+    text = re.sub(r"\s+([.?!,;:،؟؛])", r"\1", text)
+    text = re.sub(r"\s+(n't|'s|'ve|'m|'re|'ll|'d)\b", r"\1", text)
+    return " ".join(text.split())
+
+
 @lru_cache(maxsize=2)
 def load_expert(language):
     from .expert_hashes import EXPERT_HASHES
@@ -67,6 +75,20 @@ def load_expert(language):
         raise ModelUnavailable("مدل مکمل در دسترس نیست یا با نسخهٔ ثبت‌شده مطابقت ندارد.") from exc
 
 
+def resolve_literary_disagreement(expert, language, sample, prior, score, style_score):
+    """Consult the genre classifier only when the two decisions differ."""
+    mid = expert["midpoint"]
+    if "literary" not in expert or (prior > mid) == (score > mid):
+        return score
+    if language == "fa" and prior <= mid and style_score < .5:
+        if expert["literary"].predict_proba(sample)[0, 1] > .6:
+            return prior
+    if language == "en" and prior > mid:
+        if expert["literary"].predict_proba(sample)[0, 1] >= .9:
+            return prior
+    return score
+
+
 def refine(bundle, text, language, original):
     if bundle.metadata.get("artifact_sha256") != BASELINE_DIGESTS.get(language):
         return original, bundle.metadata
@@ -79,6 +101,18 @@ def refine(bundle, text, language, original):
     for weight, model in zip(weights[1:], expert["models"], strict=True):
         if weight:
             score += weight * float(model.predict_proba(sample)[0, 1])
+    if "router" in expert and expert["router"].predict_proba(sample)[0, 1] < expert["route_cutoff"]:
+        normalized = [tidy(text)]
+        base, lexical, style = expert["expanded_weights"]
+        linear, trees = expert["expanded"]
+        prior = score
+        style_score = float(trees.predict_proba(normalized)[0, 1])
+        score = base * prior + lexical * float(linear.predict_proba(normalized)[0, 1]) + style * style_score
+        # Align the decision boundaries before averaging differently routed segments.
+        cut = expert["expanded_threshold"]
+        mid = expert["midpoint"]
+        score = score * mid / cut if score <= cut else mid + (score - cut) * (1 - mid) / (1 - cut)
+        score = resolve_literary_disagreement(expert, language, sample, prior, score, style_score)
     if not math.isfinite(score) or not 0 <= score <= 1.00000001:
         raise ModelUnavailable("امتیاز ترکیبی معتبر نیست.")
     low, high = expert["low"], expert["high"]
